@@ -184,7 +184,7 @@ export function buildNotifications(data, ds) {
   }));
   // 4) Timed events today: 30 min before
   today.events.filter((e) => e.start && e.date === ds).forEach((e) => push(ds, toMin(e.start) - 30, {
-    title: `📌 อีก 30 นาที: ${e.title}`, message: `${fmtTime(e.start)}–${fmtTime(e.end)} น.`, tags: ['pushpin'], priority: 4,
+    title: `📌 อีก 30 นาที: ${e.title}`, message: `${fmtTime(e.start)}–${fmtTime(e.end)} น.${e.note ? `\n⚠️ ${e.note}` : ''}`, tags: ['pushpin'], priority: 4,
   }));
 
   // 5) Evening heads-up about tomorrow and the days after
@@ -252,7 +252,7 @@ export function buildNotifications(data, ds) {
     const target = addDays(ds, n);
     data.events.filter((e) => (e.date || e.start) === target && (e.remindDays || []).includes(n)).forEach((e) => evening({
       title: `${e.type === 'it' ? '💻' : '📌'} ${n === 1 ? 'พรุ่งนี้' : `อีก ${n} วัน`}: ${e.title}`,
-      message: `${thaiDate(target)}${e.start && e.date ? ` เวลา ${fmtTime(e.start)}–${fmtTime(e.end)} น.` : ''}`,
+      message: `${thaiDate(target)}${e.start && e.date ? ` เวลา ${fmtTime(e.start)}–${fmtTime(e.end)} น.` : ''}${e.note ? `\n⚠️ ${e.note}` : ''}`,
       tags: [e.type === 'it' ? 'computer' : 'pushpin'], priority: 4,
     }));
   }

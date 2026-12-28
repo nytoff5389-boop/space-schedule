@@ -146,7 +146,7 @@ function examItems(list, withDate = false) {
 }
 function eventItems(list) {
   return list.map((e) => `<div class="item ${e.type === 'it' ? 'it' : ''}"><div class="date-chip"><b style="font-size:18px">${e.type === 'it' ? '💻' : e.type === 'task' ? '✏️' : '📌'}</b><span>${e.start && e.date ? fmtTime(e.start) : 'ทั้งวัน'}</span></div>
-    <div><div class="t">${esc(e.title)}</div>${e.start && e.date ? `<div class="s">${fmtTime(e.start)}–${fmtTime(e.end)} น.</div>` : ''}</div></div>`).join('');
+    <div><div class="t">${esc(e.title)}</div>${e.start && e.date ? `<div class="s">${fmtTime(e.start)}–${fmtTime(e.end)} น.</div>` : ''}${e.note ? `<div class="s">⚠️ ${esc(e.note)}</div>` : ''}</div></div>`).join('');
 }
 
 // ---------- TASKS (assignments to hand in) ----------
@@ -325,7 +325,7 @@ function renderMonth() {
     examsOn(data, ds).forEach((x) => items.push({ ds, html: examItems([x], true) }));
     eventsOn(data, ds).forEach((e) => {
       const key = 'e' + e.title; if (seen.has(key)) return; seen.add(key);
-      items.push({ ds, html: `<div class="item ${e.type === 'it' ? 'it' : ''}${ds < state.today ? ' past' : ''}">${dateChip(ds)}<div><div class="t">${e.type === 'it' ? '💻' : e.type === 'task' ? '✏️' : '⭐'} ${esc(e.title)}</div><div class="s">${e.start && e.date ? `${fmtTime(e.start)}–${fmtTime(e.end)} น.` : e.end && !e.date ? `ถึง ${thaiDate(e.end, { short: true })}` : ''}</div></div></div>` });
+      items.push({ ds, html: `<div class="item ${e.type === 'it' ? 'it' : ''}${ds < state.today ? ' past' : ''}">${dateChip(ds)}<div><div class="t">${e.type === 'it' ? '💻' : e.type === 'task' ? '✏️' : '⭐'} ${esc(e.title)}</div><div class="s">${e.start && e.date ? `${fmtTime(e.start)}–${fmtTime(e.end)} น.` : e.end && !e.date ? `ถึง ${thaiDate(e.end, { short: true })}` : ''}</div>${e.note ? `<div class="s">⚠️ ${esc(e.note)}</div>` : ''}</div></div>` });
     });
   }
   allTasks().forEach((tk) => {
